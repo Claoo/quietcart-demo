@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore one merchant’s confidential USDC vault deposit on Ethereum Sepolia, from shielding to claim.">
+  <link rel="icon" href="./assets/quietcart-v4wsqpLr.svg">
+  <title>QuietCart · Merchant treasury</title>
+  <script type="module" crossorigin src="./assets/index-SMjQ5ZvO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-p9FFjbXg.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap top">
+    <a class="brand" href="#replay"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='48'%20height='48'%20viewBox='0%200%2048%2048'%20fill='none'%3e%3cpath%20fill='%23006247'%20fill-rule='evenodd'%20d='M22%202a20%2020%200%201%200%200%2040%2020%2020%200%200%200%200-40Zm0%2010a10%2010%200%201%200%200%2020%2010%2010%200%200%200%200-20Z'/%3e%3cpath%20fill='%2378CE6E'%20d='M20%2024h13l14%2020H34z'/%3e%3cpath%20fill='%23063C31'%20d='m25.4%2031.4%206%208.3a19.7%2019.7%200%200%200%207.5-6.9l-6-8.8H32a10%2010%200%200%201-6.6%207.4Z'/%3e%3c/svg%3e" width="38" height="38" alt="">QuietCart</a>
+    <nav aria-label="QuietCart">
+      
+      <a href="#replay" id="tab-replay" data-icon="replay">Deposit replay</a>
+      <a href="#live" id="tab-live" data-icon="vault">Merchant wallet</a>
+      
+    </nav>
+    <div class="tools">
+      <button class="guide" data-icon="shield" data-guide>Privacy guide</button>
+      <span id="test-network" class="network" data-icon="eth">Sepolia <span>testnet</span></span>
+      
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  
+  <div class="hero" id="treasury-hero">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 960 340" preserveAspectRatio="none" id="waves"></svg>
+      <img src="./assets/wallet-XwTGxFBJ.webp" width="840" height="700" alt="" fetchpriority="high">
+    </div>
+    <div id="replay-hero" class="hero-text">
+      <div class="eyebrow"><span class="light"></span> Merchant treasury demo</div>
+      <h1>Confidential vault deposit</h1>
+      <p>Follow one merchant’s test USDC into a confidential vault. See who sent each transaction, what became public and who received the shares.</p>
+      <div class="actions">
+        <button id="play" class="primary" data-icon="play" disabled>Play replay</button>
+        <span class="helper">No wallet needed</span>
+        
+      </div>
+    </div>
+    <div id="live-hero" class="hero-text" hidden>
+      <div class="eyebrow"><span class="light"></span> Live on Sepolia</div>
+      <h1>Merchant wallet</h1>
+      <p id="wallet">Use your existing cUSDC or shield test USDC before joining the vault.</p>
+      <div class="actions">
+        <button class="primary" id="connect" data-icon="wallet" disabled>Connect wallet</button>
+        <button class="primary" id="switch-chain" data-icon="eth" hidden>Switch to Sepolia</button>
+        <button class="primary" id="disconnect" data-icon="close" hidden>Disconnect</button>
+        <a class="hero-link" href="#replay">View deposit replay <span data-icon="arrow"></span></a>
+      </div>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to view the recorded deposit. No wallet is needed for the replay.</noscript>
+
+  <div id="replay-panel">
+    <p id="replay-status" class="notice" role="status">Reading the recorded deposit…</p>
+    <div id="replay-content" hidden>
+      <dl class="facts" aria-label="Recorded deposit">
+        <div><dt data-icon="vault">Vault</dt><dd title="bitwise-usdc-rwa-lending">Bitwise USDC RWA Lending</dd></div>
+        <div><dt data-icon="wallet">Merchant</dt><dd id="merchant"></dd></div>
+        <div><dt data-icon="join">Batch</dt><dd id="batch-id"></dd></div>
+        <div><dt data-icon="claim">Status</dt><dd><span id="outcome" class="badge"></span></dd></div>
+      </dl>
+      <div class="workspace">
+        <section class="panel journey" aria-labelledby="journey-title">
+          <div class="panel-heading">
+            <h2 id="journey-title">Deposit journey</h2>
+            <span class="sub" id="count"></span>
+          </div>
+          <ol id="replay-steps"></ol>
+        </section>
+        <section class="panel focus-panel" id="receipt" aria-labelledby="step-title">
+          <div class="panel-heading">
+            <span class="kicker" id="step-number"></span>
+            <div class="arrows">
+              <button id="previous" class="square" aria-label="Previous step" data-icon="prev"></button>
+              <button id="toggle" class="square" aria-label="Play replay" data-icon="play"></button>
+              <button id="next" class="square" aria-label="Next step" data-icon="next"></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="step-title"></h2>
+            <p id="step-text"></p>
+          </div>
+          <dl class="details">
+            <div><dt>Sent by</dt><dd id="sender"></dd></div>
+            <div id="beneficiary-row" hidden><dt>Beneficiary</dt><dd id="beneficiary"></dd></div>
+            <div><dt>Block</dt><dd id="block"></dd></div>
+            <div><dt>Transaction</dt><dd id="hash"></dd></div>
+          </dl>
+          <div class="privacy-note"><span data-icon="lock"></span><p id="disclosure"></p></div>
+          <a class="explorer" id="receipt-link" rel="noopener noreferrer" target="_blank">View on Etherscan <span data-icon="external"></span></a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="live-panel" hidden>
+    <p id="live-status" role="status" class="notice">Loading wallet tools…</p>
+    <div id="balances" hidden>
+      <dl class="facts">
+        <div><dt data-icon="wallet">Merchant account</dt><dd id="account"></dd></div>
+        <div><dt data-icon="eth">Gas balance</dt><dd id="gas">Checking…</dd></div>
+        <div><dt data-icon="cash">Mock USDC</dt><dd id="funds">Checking…</dd></div>
+        <div><dt data-icon="lock">Vault shares</dt><dd id="shares">Private</dd></div>
+      </dl>
+    </div>
+    <div class="workspace wallet-view">
+      <section class="panel wallet-steps">
+        <div class="panel-heading"><h2 id="workflow-title">How a deposit works</h2></div>
+        <ol class="workflow">
+          <li id="fund-step">
+            <span class="symbol" data-icon="cash"></span>
+            <div><h3>Choose a deposit</h3><p>Use cUSDC you already hold, or shield the same amount of test USDC. Keep Sepolia ETH for gas.</p>
+              <div id="fund-actions" hidden>
+                <label for="amount">Deposit amount <small>0.01 – 10 USDC</small></label>
+                <div class="amount-box"><input id="amount" type="text" inputmode="decimal" value="1" autocomplete="off"><span>cUSDC</span></div>
+                <label class="prefunded"><input type="checkbox" id="prefunded" checked> Use existing cUSDC</label>
+              </div>
+            </div>
+          </li>
+          <li id="shield-step" hidden>
+            <span class="symbol" data-icon="shield"></span>
+            <div><h3>Shield USDC</h3><p>Wrap public USDC into confidential USDC. The amount entering the wrapper is public.</p>
+              <button id="shield" hidden disabled>Shield test USDC</button>
+            </div>
+          </li>
+          <li id="join-step">
+            <span class="symbol" data-icon="join"></span>
+            <div><h3>Deposit into the vault</h3><p>Authorize the balance check, then sign the deposit. Your funds join a batch with a shared settlement time.</p>
+              <button id="deposit" hidden disabled>Join deposit batch</button>
+            </div>
+          </li>
+          <li id="claim-step">
+            <span class="symbol" data-icon="claim"></span>
+            <div><h3>Receive vault shares</h3><p>Once the batch settles, check whether someone already claimed for you. The shares go to your wallet.</p>
+              <strong id="batch"></strong>
+              <button id="claim" hidden disabled>Claim vault shares</button>
+              <button id="balance" hidden disabled>Reveal my share balance</button>
+              <div class="private" id="private-result" hidden>
+                <span id="private-value"></span><button id="hide" class="link">Hide balance</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div id="refresh-row" hidden><button id="refresh" data-icon="replay" disabled>Refresh status</button></div>
+      </section>
+      <aside>
+        <section class="panel info">
+          <div class="panel-heading"><h2>Vault details</h2><span class="symbol" data-icon="vault"></span></div>
+          <h3>Bitwise USDC RWA Lending</h3>
+          <dl class="details">
+            <div><dt>Deposit token</dt><dd>Test cUSDC</dd></div>
+            <div><dt>Network</dt><dd>Ethereum Sepolia</dd></div>
+            <div><dt>Gas paid in</dt><dd>Sepolia ETH</dd></div>
+          </dl>
+          <div class="privacy-note"><span data-icon="lock"></span><p>Only use a dedicated test wallet. Connecting shares your address. You approve each transaction in your wallet.</p></div>
+          <button class="link" data-guide>Who can see my deposit? <span data-icon="arrow"></span></button>
+        </section>
+        <section class="panel history" id="history" hidden>
+          <h2>Wallet activity</h2>
+          <ol id="live-steps"></ol>
+          <button id="export" data-icon="download" disabled>Download receipt manifest</button>
+        </section>
+        <details class="panel recover" id="recovery" hidden>
+          <summary>Recover a previous deposit</summary>
+          <p>Use the original merchant wallet and the successful join hash. Check a pending transaction before trying again.</p>
+          <label for="recover-hash">Deposit transaction hash</label>
+          <input id="recover-hash" type="text" spellcheck="false" placeholder="0x…" autocomplete="off">
+          <button id="recover" disabled>Recover batch from hash</button>
+        </details>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="wrap">
+  <span>QuietCart · Fictional payment aggregator</span>
+  <span id="network-note">Test funds only · No real purchases or yield</span>
+</footer>
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <div class="panel-heading"><h2 id="privacy-title">Who can see what?</h2>
+    <button id="close" class="square" data-icon="close" aria-label="Close privacy guide"></button>
+  </div>
+  
+  <div id="test-privacy">
+  
+  <h3 data-icon="vault">Merchant</h3>
+  <p>The token grants both parties access to the encrypted transfer amount and each holder access to their own balance. The batcher can compute on the encrypted deposit and grants the merchant access to its position. The share token grants access to the updated share balance.</p>
+  <h3 data-icon="lock">Private balance read</h3>
+  <p>The merchant signs a time-limited permit. The Gateway checks the authorization and access list for the encrypted value. The distributed key service encrypts the result for the merchant’s client, which opens it locally. Signing the permit uses no gas.</p>
+  <h3 data-icon="join">Batch operator</h3>
+  <p>The wrapper requests public decryption of the batch total. The settlement callback supplies the clear total and its proof. Sending that transaction gives the operator no right to read individual balances.</p>
+  <h3 data-icon="eye">Public observer</h3>
+  <p>Addresses, timing, vault selection and the amount shielded are public. If only one merchant joins a batch, the public total reveals their contribution.</p>
+  <div class="privacy-note"><span data-icon="lock"></span><p>QuietCart never asks for a seed phrase or private key. The replay contains public receipt data only.</p></div>
+  </div>
+</dialog>
+<div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "run": {
+    "chainId": 11155111,
+    "vaultId": "bitwise-usdc-rwa-lending",
+    "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+    "account": "0x9A055E45b4Ea63A05B5092d78e613F6A881De36E",
+    "batchId": "2303",
+    "steps": [
+      {
+        "kind": "shield",
+        "hash": "0x58baf90a4468cd883c3fd34ddb62a18fd5ed4df4f06e3dd41f6f179951fbbb1e",
+        "from": "0x9a055e45b4ea63a05b5092d78e613f6a881de36e",
+        "block": "12344928"
+      },
+      {
+        "kind": "join",
+        "hash": "0xf7723a8b3ec635603db2264aacf6f3e91fae4e4b93c55b3645ab3ab6d604463e",
+        "from": "0x9a055e45b4ea63a05b5092d78e613f6a881de36e",
+        "block": "12344934"
+      },
+      {
+        "kind": "dispatch",
+        "hash": "0xbdcaa4b640f7f001d12510b9a4dfefa6e1f88ff4881f11f3020abc94182c28f9",
+        "from": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+        "block": "12345069"
+      },
+      {
+        "kind": "finalize",
+        "hash": "0x222bdc310322168c12df64b009dccac035a54630df450d5b13d113bed1a9c850",
+        "from": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+        "block": "12345079"
+      },
+      {
+        "kind": "claim",
+        "hash": "0xe623a5983c3e3ce8a63c1b31b8f772343c4627efd9963c059b601aaf274af30b",
+        "from": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+        "block": "12345090"
+      }
+    ]
+  }
+}
