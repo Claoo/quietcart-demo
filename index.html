@@ -8,6 +8,17 @@
   <title>QuietCart · Merchant treasury</title>
   <script type="module" crossorigin src="./assets/index-SMjQ5ZvO.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-p9FFjbXg.css">
+  <style>
+    .partner-films{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:12px;margin:0 0 24px}
+    .partner-films a{justify-content:flex-start;gap:12px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:.98rem;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+    .partner-films a::before{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23006449' d='M6 3l11 7-11 7z'/%3E%3C/svg%3E") center/17px no-repeat}
+    .partner-films a:first-child{background:#e8f7ea;border-color:#a7d6ba;color:#004e3a}
+    .partner-films a:first-child::before{background-color:var(--fresh)}
+    .partner-films a:hover{background:#dff5e7;border-color:var(--brand)}
+    .partner-films small{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:0}
+    @media(max-width:1020px){.partner-films a{padding:12px 10px;gap:8px;font-size:.91rem}}
+    @media(max-width:800px){.partner-films{grid-template-columns:1fr;gap:7px;margin-bottom:16px}.partner-films a{padding:9px 13px;gap:10px;border-radius:12px}.partner-films a::before{width:26px;height:26px;background-size:14px}}
+  </style>
 </head>
 <body>
 <header class="masthead">
@@ -58,6 +69,11 @@
   <noscript>Enable JavaScript to view the recorded deposit. No wallet is needed for the replay.</noscript>
 
   <div id="replay-panel">
+    <div class="partner-films" role="group" aria-label="Watch partner films">
+      <a href="./watch/#overview"><span>Partner overview</span><small>5:27</small></a>
+      <a href="./watch/#vaults"><span>Confidential vaults</span><small>7:30</small></a>
+      <a href="./watch/#woocommerce"><span>WooCommerce &amp; instalments</span><small>3:23</small></a>
+    </div>
     <p id="replay-status" class="notice" role="status">Reading the recorded deposit…</p>
     <div id="replay-content" hidden>
       <dl class="facts" aria-label="Recorded deposit">

@@ -1,0 +1,256 @@
+WEBVTT
+
+1
+00:00:00.840 --> 00:00:03.128
+A customer wants a Studio Pass today.
+
+2
+00:00:03.128 --> 00:00:07.083
+The ticket seller needs to know
+when it’s safe to release it.
+
+3
+00:00:07.203 --> 00:00:10.565
+Let’s try two options in
+our WooCommerce test store.
+
+4
+00:00:10.685 --> 00:00:13.776
+We’ll replay a direct
+purchase and a separate
+
+5
+00:00:13.776 --> 00:00:17.056
+instalment plan using
+test tokens on Sepolia.
+
+6
+00:00:17.983 --> 00:00:20.493
+Here’s the Studio Pass in our store.
+
+7
+00:00:20.613 --> 00:00:25.383
+The buyer opens private checkout and
+reserves one pass for ten minutes.
+
+8
+00:00:25.503 --> 00:00:31.341
+The price is one test cUSDC. This
+page asks for no billing details.
+
+9
+00:00:31.461 --> 00:00:36.637
+One customer controls three smart wallets.
+Each wallet has its own address.
+
+10
+00:00:37.840 --> 00:00:41.395
+The customer funds all three
+wallets in one transaction.
+
+11
+00:00:41.515 --> 00:00:44.088
+Each wallet can then pay
+for a separate order.
+
+12
+00:00:44.208 --> 00:00:48.487
+Someone looking at the public record
+can still link these addresses.
+
+13
+00:00:48.487 --> 00:00:51.880
+A known ticket price can
+also give away the amount.
+
+14
+00:00:52.650 --> 00:00:54.861
+Watch the three routes to the store.
+
+15
+00:00:54.981 --> 00:00:59.943
+Here’s the first transfer, just after
+two in the morning, universal time.
+
+16
+00:01:00.063 --> 00:01:02.870
+The second followed
+thirty-six seconds later.
+
+17
+00:01:02.870 --> 00:01:05.922
+Then another twenty-four
+seconds to the third.
+
+18
+00:01:06.042 --> 00:01:09.288
+That’s a minute between the
+first and last transactions.
+
+19
+00:01:09.288 --> 00:01:11.495
+It includes the customer’s actions.
+
+20
+00:01:12.317 --> 00:01:14.933
+How do you decide when
+to release the ticket?
+
+21
+00:01:15.053 --> 00:01:18.330
+A successful transaction
+can still transfer zero.
+
+22
+00:01:18.450 --> 00:01:22.418
+The merchant authorizes a private
+check of the cumulative payment
+
+23
+00:01:22.418 --> 00:01:26.079
+and a flag that tells us whether
+the conditions were met.
+
+24
+00:01:26.199 --> 00:01:29.917
+In this pilot, an authorized
+browser checks the order again
+
+25
+00:01:29.917 --> 00:01:33.125
+before it tells the store
+to update its records.
+
+26
+00:01:33.245 --> 00:01:35.541
+All three orders reached Processing.
+
+27
+00:01:36.923 --> 00:01:39.625
+What if a customer wants to pay over time?
+
+28
+00:01:39.745 --> 00:01:44.729
+A different buyer can lock confidential
+vault shares as security for the seller.
+
+29
+00:01:44.849 --> 00:01:49.379
+The seller finances the purchase.
+The terms are twenty cents up front,
+
+30
+00:01:49.379 --> 00:01:52.606
+followed by four payments
+of twenty cents each.
+
+31
+00:01:53.400 --> 00:01:56.101
+Here’s the schedule at
+the initial share price.
+
+32
+00:01:56.221 --> 00:01:58.816
+The advance leaves all the shares locked.
+
+33
+00:01:58.936 --> 00:02:02.509
+As the buyer pays each instalment,
+the contract checks the
+
+34
+00:02:02.509 --> 00:02:06.203
+share price again and can
+release part of the collateral.
+
+35
+00:02:06.323 --> 00:02:10.411
+At an unchanged price, the
+final payment unlocks the rest.
+
+36
+00:02:10.531 --> 00:02:15.152
+This is the agreed schedule. Let’s
+see how far our test actually went.
+
+37
+00:02:15.983 --> 00:02:21.095
+We saw a share transfer, then a payment
+transaction ninety-six seconds later.
+
+38
+00:02:21.215 --> 00:02:25.346
+Another payment transaction followed
+eighteen minutes after that.
+
+39
+00:02:25.466 --> 00:02:30.130
+Those are gaps between actions. They
+include time spent by the customer.
+
+40
+00:02:30.900 --> 00:02:36.140
+In this snapshot, the store had verified
+the advance and kept the order on hold.
+
+41
+00:02:36.260 --> 00:02:40.199
+Both parties can check the payment
+total and the coverage flag.
+
+42
+00:02:40.199 --> 00:02:43.633
+The borrower can read the
+quantity of shares locked.
+
+43
+00:02:43.753 --> 00:02:46.967
+The seller still needs to
+verify the remaining payments.
+
+44
+00:02:48.340 --> 00:02:50.249
+The seller carries credit risk.
+
+45
+00:02:50.249 --> 00:02:53.879
+If the shares lose value,
+the collateral may fall short.
+
+46
+00:02:53.999 --> 00:02:57.170
+After thirty-five days,
+either party can trigger
+
+47
+00:02:57.170 --> 00:03:00.263
+overdue settlement with another transaction.
+
+48
+00:03:00.383 --> 00:03:04.092
+The store must reconcile that
+outcome. Our local pilot
+
+49
+00:03:04.092 --> 00:03:07.991
+still relies on an authorized
+browser to check orders.
+
+50
+00:03:08.817 --> 00:03:11.900
+For the ticket seller,
+the key question is simple.
+
+51
+00:03:11.900 --> 00:03:15.166
+Has the store verified
+enough to release the pass?
+
+52
+00:03:15.286 --> 00:03:17.573
+A payment receipt starts that check.
+
+53
+00:03:17.573 --> 00:03:21.059
+The seller’s decision depends
+on the verified order.

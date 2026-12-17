@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuietCart · Partner films</title>
+  <meta name="description" content="Follow a confidential vault deposit on Ethereum Sepolia and see how a merchant can accept private payments in WooCommerce.">
+  <link rel="icon" href="../assets/quietcart-v4wsqpLr.svg">
+  <link rel="stylesheet" href="watch.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/quietcart-v4wsqpLr.svg" alt="" width="36" height="36">QuietCart</a>
+      <a class="replay" href="../#replay"><span aria-hidden="true">←</span> Deposit replay</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="label">Partner films</div>
+    <h1 id="heading">QuietCart for marketplaces</h1>
+    <div class="screening">
+      <section aria-labelledby="heading">
+        <div class="picture">
+          <video id="film" aria-labelledby="heading" preload="metadata" playsinline controls width="1920" height="1080" poster="overview.jpg">
+            <track label="English" kind="captions" srclang="en">
+          </video>
+          <div id="choices" hidden>
+            <a href="#vaults" aria-label="Watch Confidential vaults, 7 minutes 30 seconds" title="Watch Confidential vaults"></a>
+            <a href="#woocommerce" aria-label="Watch WooCommerce and instalments, 3 minutes 23 seconds" title="Watch WooCommerce and instalments"></a>
+          </div>
+        </div>
+        <p id="issue" role="status" hidden>Playback is unavailable here. Try the MP4 link below.</p>
+        <p id="summary" aria-live="polite"></p>
+        <div class="meta">
+          <span>Recorded on Sepolia · Test assets</span>
+          <span class="files"><a id="download" href="overview.mp4" download>Download MP4</a><a id="captions" href="overview.vtt" download>English captions</a></span>
+        </div>
+      </section>
+      <aside>
+        <h2>Choose a film</h2>
+        <nav aria-label="Available films">
+          <a href="#overview" aria-current="true">
+            <img src="overview.jpg" alt="" width="160" height="90">
+            <span>Partner overview<small>05:27</small></span>
+          </a>
+          <a href="#vaults">
+            <img src="vaults.jpg" alt="" width="160" height="90">
+            <span>Confidential vaults<small>07:30</small></span>
+          </a>
+          <a href="#woocommerce">
+            <img src="woocommerce.jpg" alt="" width="160" height="90">
+            <span>WooCommerce &amp; instalments<small>03:23</small></span>
+          </a>
+        </nav>
+        <p class="note">No wallet needed. The films use recorded transactions and shorten the waiting periods.</p>
+      </aside>
+    </div>
+    <noscript>Choose an MP4 to play. <a href="overview.mp4">Partner overview</a> · <a href="vaults.mp4">Confidential vaults</a> · <a href="woocommerce.mp4">WooCommerce and instalments</a></noscript>
+  </main>
+</body>
+</html>

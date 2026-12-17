@@ -1,0 +1,512 @@
+WEBVTT
+
+1
+00:00:00.840 --> 00:00:04.437
+Imagine you run payments for
+a hundred online stores.
+
+2
+00:00:04.557 --> 00:00:06.939
+A ticket seller asks you a question.
+
+3
+00:00:07.059 --> 00:00:12.640
+Can I earn a return between payouts without
+showing competitors how much I invest?
+
+4
+00:00:13.400 --> 00:00:17.915
+Here’s our answer in QuietCart,
+a payments platform for merchants.
+
+5
+00:00:18.035 --> 00:00:22.912
+The store keeps enough money for refunds
+and chooses how much to set aside.
+
+6
+00:00:23.032 --> 00:00:27.632
+Let’s follow one deposit on Sepolia,
+Ethereum’s test network.
+
+7
+00:00:27.752 --> 00:00:32.907
+We’ll speed up the waits. The money is for
+testing and there’s no real yield here.
+
+8
+00:00:33.733 --> 00:00:39.187
+The store holds USDC, a digital
+currency designed to track the dollar.
+
+9
+00:00:39.307 --> 00:00:45.037
+A vault is a program called a smart contract.
+It accepts deposits and issues shares.
+
+10
+00:00:45.157 --> 00:00:47.752
+Each share represents part of the pool.
+
+11
+00:00:47.872 --> 00:00:52.984
+In a lending strategy, interest from
+borrowers can increase what a share is worth.
+
+12
+00:00:53.104 --> 00:00:56.587
+Losses are possible, and
+withdrawals take time.
+
+13
+00:00:56.587 --> 00:01:01.672
+Zama provides confidentiality.
+The strategy determines the return.
+
+14
+00:01:02.923 --> 00:01:07.831
+Ethereum keeps a public record.
+With an ordinary USDC transfer,
+
+15
+00:01:07.831 --> 00:01:11.534
+anyone can see both
+addresses and the amount.
+
+16
+00:01:11.654 --> 00:01:14.430
+With confidential USDC, the addresses
+
+17
+00:01:14.430 --> 00:01:18.451
+and time stay visible, but
+the amount is encrypted.
+
+18
+00:01:18.571 --> 00:01:22.624
+Zama uses fully homomorphic
+encryption, or FHE,
+
+19
+00:01:22.624 --> 00:01:26.883
+to let contracts calculate
+on encrypted values.
+
+20
+00:01:27.003 --> 00:01:31.497
+So what can a competitor still work out?
+Watch what happens to our store.
+
+21
+00:01:32.757 --> 00:01:38.039
+Open Deposit replay. We can inspect
+every step without connecting a wallet.
+
+22
+00:01:38.159 --> 00:01:43.762
+The merchant, ending in E three six
+E, chose the Bitwise USDC vault.
+
+23
+00:01:43.882 --> 00:01:49.762
+First, the merchant signs a conversion.
+The wrapper receives public test USDC.
+
+24
+00:01:49.882 --> 00:01:52.903
+Anyone can see the amount
+entering the wrapper.
+
+25
+00:01:54.067 --> 00:01:58.581
+The token contract updates
+the encrypted cUSDC balance.
+
+26
+00:01:58.701 --> 00:02:03.728
+It keeps permission to compute on that
+balance and grants the merchant access to it.
+
+27
+00:02:03.848 --> 00:02:08.619
+A store that already holds
+cUSDC can skip this conversion.
+
+28
+00:02:09.733 --> 00:02:14.653
+One minute and twelve seconds passed
+between those two transactions in our test.
+
+29
+00:02:14.773 --> 00:02:17.731
+Now the same merchant signs the deposit.
+
+30
+00:02:19.340 --> 00:02:21.849
+Our store chooses how much to invest.
+
+31
+00:02:21.969 --> 00:02:25.198
+The token contract moves
+the confidential funds
+
+32
+00:02:25.198 --> 00:02:28.340
+to a program that groups deposits together.
+
+33
+00:02:28.460 --> 00:02:30.521
+We call that program the batcher.
+
+34
+00:02:30.641 --> 00:02:33.568
+Here’s our merchant in batch
+twenty-three oh three.
+
+35
+00:02:33.568 --> 00:02:35.753
+You can check the receipt yourself.
+
+36
+00:02:36.900 --> 00:02:39.922
+Who gets access? The
+token contract gives both
+
+37
+00:02:39.922 --> 00:02:42.801
+parties access to the amount transferred.
+
+38
+00:02:42.921 --> 00:02:46.796
+The batcher can calculate on
+the store’s encrypted deposit.
+
+39
+00:02:46.916 --> 00:02:50.556
+It gives this merchant permission
+to read its own position.
+
+40
+00:02:50.676 --> 00:02:53.804
+Other stores in the group
+don’t get that permission.
+
+41
+00:02:54.900 --> 00:02:57.815
+Can the seller close the dashboard now? Yes.
+
+42
+00:02:57.935 --> 00:03:03.068
+QuietCart saves the transaction reference
+and the batch number on this device.
+
+43
+00:03:03.188 --> 00:03:06.785
+The merchant can come back
+later. Checkout stays open.
+
+44
+00:03:07.900 --> 00:03:10.110
+We joined at nineteen fifty-three.
+
+45
+00:03:10.110 --> 00:03:13.545
+Watch the clock move forward
+to twenty twenty-one.
+
+46
+00:03:13.665 --> 00:03:16.921
+That was a twenty-eight minute
+wait for this particular batch.
+
+47
+00:03:17.041 --> 00:03:20.383
+Another deposit can take a
+different amount of time.
+
+48
+00:03:21.923 --> 00:03:26.630
+Now a different account, ending in F
+eight two eight, starts settlement.
+
+49
+00:03:26.750 --> 00:03:30.518
+Once the batch is eligible,
+anyone can trigger this step.
+
+50
+00:03:30.638 --> 00:03:34.171
+The batcher has added the
+encrypted contributions together.
+
+51
+00:03:34.291 --> 00:03:38.789
+The wrapper authorizes public
+decryption of the combined amount.
+
+52
+00:03:38.789 --> 00:03:42.774
+The caller gains no right to
+read individual balances.
+
+53
+00:03:43.900 --> 00:03:48.052
+Two more minutes passed before the
+result reached the settlement contract.
+
+54
+00:03:49.150 --> 00:03:53.686
+The same account submits the combined
+amount and a cryptographic proof.
+
+55
+00:03:53.806 --> 00:03:58.747
+Several nodes in Zama’s key service
+worked together to produce that result.
+
+56
+00:03:58.867 --> 00:04:04.363
+The contracts verify the proof. The
+vault receives USDC and issues shares.
+
+57
+00:04:04.483 --> 00:04:08.870
+A second wrapper represents those
+shares confidentially, as cShares.
+
+58
+00:04:09.983 --> 00:04:13.538
+Remember our ticket seller’s
+question about competitors?
+
+59
+00:04:13.658 --> 00:04:17.191
+In this batch, we found
+one deposit and no exits.
+
+60
+00:04:17.311 --> 00:04:22.018
+The public total tells you exactly
+how much that one store invested.
+
+61
+00:04:22.138 --> 00:04:25.277
+Now imagine three stores deposited a hundred
+
+62
+00:04:25.277 --> 00:04:28.679
+dollars between them.
+Many combinations work.
+
+63
+00:04:28.799 --> 00:04:31.706
+But if you know the first
+two contributed twenty
+
+64
+00:04:31.706 --> 00:04:34.914
+and thirty, you can deduce
+the third put in fifty.
+
+65
+00:04:36.423 --> 00:04:40.597
+The next transaction came two minutes
+and twenty-four seconds later.
+
+66
+00:04:40.717 --> 00:04:42.693
+Watch the sender change again.
+
+67
+00:04:43.733 --> 00:04:47.843
+The account ending in seven eight
+B seven submitted the claim.
+
+68
+00:04:47.963 --> 00:04:51.094
+Look one line lower. The beneficiary is our
+
+69
+00:04:51.094 --> 00:04:54.419
+original merchant, ending in E three six E.
+
+70
+00:04:54.539 --> 00:04:59.779
+Anyone can request delivery for that
+merchant. They can’t redirect the shares.
+
+71
+00:04:59.899 --> 00:05:03.837
+The receipt shows who received
+them. The quantity is encrypted.
+
+72
+00:05:04.900 --> 00:05:08.924
+The batch rate determines how many
+shares each depositor receives.
+
+73
+00:05:09.044 --> 00:05:13.409
+The share token grants both sides of
+the transfer access to its amount.
+
+74
+00:05:13.529 --> 00:05:16.871
+It grants the merchant access
+to its updated balance.
+
+75
+00:05:16.991 --> 00:05:20.850
+When the merchant returns,
+QuietCart checks this exact batch
+
+76
+00:05:20.850 --> 00:05:25.793
+and beneficiary for an existing claim
+before offering another transaction.
+
+77
+00:05:27.257 --> 00:05:29.467
+How does the store see its balance?
+
+78
+00:05:29.587 --> 00:05:32.907
+In Merchant wallet, let’s
+open the privacy guide.
+
+79
+00:05:33.027 --> 00:05:35.621
+The token contract records permissions
+
+80
+00:05:35.621 --> 00:05:39.291
+for each encrypted value
+in an access control list.
+
+81
+00:05:39.411 --> 00:05:43.841
+For a private read, the merchant
+also signs a permit in the wallet.
+
+82
+00:05:44.900 --> 00:05:46.769
+The Gateway checks permissions.
+
+83
+00:05:46.889 --> 00:05:49.608
+Several key service nodes work together to
+
+84
+00:05:49.608 --> 00:05:52.705
+protect the result for
+the authorized client.
+
+85
+00:05:52.825 --> 00:05:58.343
+The client opens it locally. The wallet
+never holds a universal decryption key.
+
+86
+00:05:58.463 --> 00:06:01.996
+That balance can include shares
+the merchant already owned.
+
+87
+00:06:03.067 --> 00:06:06.643
+Imagine the store calls support.
+Where are my shares?
+
+88
+00:06:06.763 --> 00:06:11.021
+You look up the original batch and
+match the beneficiary on the receipt.
+
+89
+00:06:11.141 --> 00:06:15.933
+You can confirm delivery, even if a
+different account sent the transaction.
+
+90
+00:06:16.053 --> 00:06:20.696
+Only a private read can show the
+merchant its current encrypted balance.
+
+91
+00:06:22.173 --> 00:06:25.536
+Now compare two more deposits
+from our latest tests.
+
+92
+00:06:25.656 --> 00:06:30.512
+They joined just one minute apart,
+on opposite sides of a batch closing.
+
+93
+00:06:30.632 --> 00:06:33.504
+One waited forty-eight seconds for dispatch.
+
+94
+00:06:33.624 --> 00:06:36.987
+The other waited fifty-nine
+minutes and forty-eight seconds.
+
+95
+00:06:37.107 --> 00:06:39.728
+That’s why your dashboard should follow the
+
+96
+00:06:39.728 --> 00:06:42.773
+actual batch instead of
+promising a fixed wait.
+
+97
+00:06:43.817 --> 00:06:47.499
+You can explore this experience
+in the official Zama App.
+
+98
+00:06:47.619 --> 00:06:52.219
+A user can shield tokens, send them,
+or choose a vault under Earn.
+
+99
+00:06:52.339 --> 00:06:55.066
+With the same Zama software development kit,
+
+100
+00:06:55.066 --> 00:06:58.966
+your team can build that choice
+into the merchant dashboard.
+
+101
+00:06:59.086 --> 00:07:00.806
+That’s the route we took.
+
+102
+00:07:01.817 --> 00:07:06.011
+For your first pilot, start with
+one vault and a few willing stores.
+
+103
+00:07:06.131 --> 00:07:11.243
+Keep the deposit optional. Explain
+small batches before anyone commits.
+
+104
+00:07:11.363 --> 00:07:16.305
+Measure network costs, time to receive
+shares and time to get cash back.
+
+105
+00:07:17.317 --> 00:07:20.696
+Your support team can follow
+the same five receipts
+
+106
+00:07:20.696 --> 00:07:23.069
+without asking for wallet access.
+
+107
+00:07:23.189 --> 00:07:27.362
+Which of your merchants has enough
+time between payouts to try this?
